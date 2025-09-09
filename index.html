@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividades Divertidas</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        width: 100vw;
+        min-height: 100vh;
+        font-size: 2vw;
+      }
+      * {
+        box-sizing: inherit;
+        max-width: 100%;
+      }
+      img, video {
+        max-width: 100%;
+        height: auto;
+      }
+      h1, h2, h3, h4, h5, h6, p, ul, ol, li {
+        margin: 1vw 0;
+        padding: 0 2vw;
+      }
+      .container {
+        width: 100%;
+        padding: 2vw;
+      }
+      @media (max-width: 600px) {
+        html, body {
+          font-size: 4vw;
+        }
+        .container {
+          padding: 4vw;
+        }
+      }
+    </style>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: #222;
+    }
+    .container {
+      max-width: 400px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #23243a;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(30,30,60,0.18);
+    }
+    .card, .filter-section {
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto 20px auto;
+      background: #2d2e3e;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 2rem;
+      color: #2e4a7d;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-main, .btn-more {
+      background: #2e4a7d;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      padding: 16px 0;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 100%;
+      max-width: 350px;
+      text-align: center;
+      display: block;
+    }
+    .btn-main:hover, .btn-more:hover {
+      background: #1b2a4d;
+    }
+    select, label {
+      display: block;
+      margin: 0 auto 16px auto;
+      width: 100%;
+      max-width: 350px;
+      text-align: center;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #44465a;
+      padding: 12px;
+      background: #2d2e3e;
+      color: #fff;
+    }
+    .result {
+      margin-top: 16px;
+      font-size: 1.1rem;
+    }
+    .activity-card {
+      background: #23243a;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(30,30,60,0.10);
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: #fff;
+      width: 100%;
+      max-width: 350px;
+      align-self: center;
+    }
+    .activity-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #2e4a7d;
+      margin-bottom: 2px;
+    }
+    .activity-info {
+      font-size: 0.95rem;
+      color: #b2bec3;
+    }
+    .activity-link {
+      color: #2e4a7d;
+      text-decoration: underline;
+      font-size: 0.95rem;
+    }
+    .no-activities {
+      color: #fff;
+      background: #2e4a7d;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: center;
+    }
+    .filter-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #2e4a7d;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+      background: #23243a;
+      border-radius: 8px;
+      padding: 10px 0;
+      box-shadow: 0 1px 4px rgba(30,30,60,0.10);
+      width: 100%;
+      max-width: 350px;
+      align-self: center;
+    }
+    @media (max-width: 500px) {
+      .container { padding: 10px; }
+      h1 { font-size: 1.5rem; }
+      button, select, label { width: 100%; }
+      .btn-main, .btn-more { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Actividades Divertidas</h1>
+      <button class="btn-main" id="randomBtn">¿ESTÁS ABURRIDO?</button>
+      <div id="randomResult" class="result"></div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">Filtrar actividades</div>
+      <form id="filterForm">
+        <label for="type">Tipo de actividad:</label>
+        <select id="type">
+          <option value="">Cualquiera</option>
+          <option value="education">Educación</option>
+          <option value="recreational">Recreativa</option>
+          <option value="social">Social</option>
+          <option value="charity">Caridad</option>
+          <option value="cooking">Cocina</option>
+          <option value="relaxation">Relajación</option>
+          <option value="busywork">Ocupación</option>
+        </select>
+        <label for="participants">Participantes:</label>
+        <select id="participants">
+          <option value="">Cualquiera</option>
+          <option value="1">1 persona</option>
+          <option value="2">2 personas</option>
+          <option value="3">3 personas</option>
+          <option value="4">4 personas</option>
+          <option value="5">5 personas</option>
+          <option value="6">6 personas</option>
+          <option value="8">8 personas</option>
+        </select>
+        <button type="submit" class="btn-main">Buscar actividades</button>
+      </form>
+      <div id="filterResult" class="result"></div>
+      <button id="showMoreBtn" class="btn-more" style="display:none">Ver más</button>
+    </div>
+  </div>
+  <script>
+  
+
+      document.getElementById('randomBtn').onclick = async function() {
+        const res = await fetch('https://api.allorigins.win/raw?url=https://bored-api.appbrewery.com/random');
+        const data = await res.json();
+        document.getElementById('randomResult').innerHTML = `
+          <div class="activity-card">
+            <div class="activity-title">${data.activity}</div>
+            <div class="activity-info">Tipo: ${data.type} | Participantes: ${data.participants}</div>
+            ${data.link ? `<a class="activity-link" href="${data.link}" target="_blank">Más info</a>` : ''}
+          </div>
+        `;
+      };
+
+   
+      
+    let activitiesData = [];
+    let currentIndex = 0;
+    const filterResult = document.getElementById('filterResult');
+    const showMoreBtn = document.getElementById('showMoreBtn');
+
+    function renderActivities() {
+      const toShow = activitiesData.slice(0, currentIndex);
+      filterResult.innerHTML = toShow.map(act => `
+        <div class="activity-card">
+          <div class="activity-title">${act.activity}</div>
+          <div class="activity-info">Tipo: ${act.type} | Participantes: ${act.participants}</div>
+          ${act.link ? `<a class="activity-link" href="${act.link}" target="_blank">Más info</a>` : ''}
+        </div>
+      `).join('');
+      if (activitiesData.length > currentIndex) {
+        showMoreBtn.style.display = 'block';
+      } else {
+        showMoreBtn.style.display = 'none';
+      }
+    }
+
+    document.getElementById('filterForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const type = document.getElementById('type').value;
+      const participants = document.getElementById('participants').value;
+      let apiUrl = 'https://bored-api.appbrewery.com/filter?';
+      if (type) apiUrl += `type=${type}&`;
+      if (participants) apiUrl += `participants=${participants}`;
+      const url = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(apiUrl);
+      const res = await fetch(url);
+      const data = await res.json();
+      activitiesData = Array.isArray(data) ? data : [];
+      currentIndex = 5;
+      if (activitiesData.length === 0) {
+        filterResult.innerHTML = '<div class="no-activities">No se encontraron actividades con esos filtros</div>';
+        showMoreBtn.style.display = 'none';
+      } else {
+        renderActivities();
+      }
+    };
+
+    showMoreBtn.onclick = function() {
+      currentIndex += 5;
+      renderActivities();
+    };
+  </script>
+</body>
+</html>
